@@ -85,8 +85,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Электронная почта складывается в файловый бэкенд:
-# письма накапливаются в директории BASE_DIR / 'sent_emails'.
+
 EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = BASE_DIR / "sent_emails"
 
@@ -96,7 +95,7 @@ LOGOUT_REDIRECT_URL = "blog:index"
 
 LANGUAGE_CODE = "ru-RU"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Europe/Saratov"
 
 USE_I18N = True
 
@@ -112,5 +111,5 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Обработчики ошибок
+
 CSRF_FAILURE_VIEW = "pages.views.csrf_failure"

@@ -20,6 +20,7 @@ class PostForm(forms.ModelForm):
             "location",
             "category",
             "image",
+            "is_published",
         )
         widgets = {
             "pub_date": forms.DateTimeInput(
@@ -36,9 +37,7 @@ class PostForm(forms.ModelForm):
             "%Y-%m-%d %H:%M:%S",
             "%Y-%m-%d %H:%M",
         )
-        # Новые категории и местоположения создаёт только администратор,
-        # поэтому в форме доступны лишь уже существующие опубликованные
-        # объекты (и текущие значения, выбранные в публикации ранее).
+
         self.fields["category"].queryset = self._published_or_current(
             "category", Category,
         )
